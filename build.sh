@@ -30,7 +30,7 @@ cat /etc/dnf/repos.override.d/99-config_manager.repo
 dnf5 reinstall -y dnf5
 
 # Add my repo keyring
-url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh --nosignature "$tmpfile"
+url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && rpm -Uvh --nosignature "$tmpfile"
 
 # Remove bunch of trash
 dnf5 remove -y *rocm* nvidia-gpu-firmware atheros-firmware mt7xxx-firmware amd-gpu-firmware *hyperv-daemons*
