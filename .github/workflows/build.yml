@@ -134,6 +134,8 @@ jobs:
             --mount=type=image,src="$SOURCE_IMAGE",target=/chunkah \
             -v "$CHUNKAH_CONFIG_FILE:/chunkah-config.json:ro" \
             -v "$CHUNKAH_OUTPUT_DIR:/run/out" \
+            -v "$PWD/.github/scripts/chunkah-rpm:/usr/local/bin/rpm:ro" \
+            --env PATH=/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
             "$CHUNKAH_IMAGE" \
             build \
             --prune /sysroot/ \

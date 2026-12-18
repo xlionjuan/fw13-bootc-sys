@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Temporary workaround for https://github.com/coreos/chunkah/issues/189
+# Adapted from https://github.com/zany130/bazzite-dx/pull/337
+# LONGSIZE and LONGFILESIZES also work with legacy RPM headers.
+set -euo pipefail
+
+args=("$@")
+for ((i = 1; i < ${#args[@]}; i++)); do
+    if [[ "${args[i-1]}" == --queryformat &&
+          "${args[i]}" == '@@PKG@@'* && "${args[i]}" == *'@@FILE@@'* ]]; then
+        args[i]="${args[i]//'%{SIZE}'/'%{LONGSIZE}'}"
+        args[i]="${args[i]//'%{FILESIZES}'/'%{LONGFILESIZES}'}"
+    fi
+done
+
+exec /usr/bin/rpm "${args[@]}"
